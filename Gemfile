@@ -36,7 +36,7 @@ gem "redis", "~> 4.0"
 gem "dry-monads", "~> 1.3"
 gem "simple_form", "~> 5.0"
 gem "pagy", "~> 5.0"
-gem "rack-mini-profiler", "~> 2.0", group: :development
+gem "rack-mini-profiler", "~> 4.0", group: :development
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false

@@ -29,7 +29,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
-gem "devise", "~> 4.8"
+gem "devise", "~> 5.0"
 gem "pundit", "~> 2.1"
 gem "sidekiq", "~> 7.0"
 gem "redis", "~> 4.0"

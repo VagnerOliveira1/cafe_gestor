@@ -20,13 +20,88 @@
 
         <div class="bg-white rounded-xl shadow p-4">
 
-          <%= link_to "Safra #{harvest.crop_year}",
-                      [@farm, @plot, harvest],
-                      class: "font-semibold text-lg" %>
+          <div class="flex justify-between items-start">
 
-          <p>
-            <%= harvest.bags %> sacas
-          </p>
+            <div>
+
+              <%= link_to "Safra #{harvest.crop_year}",
+                          [@farm, @plot, harvest],
+                          class: "font-semibold text-lg" %>
+
+              <p class="text-sm text-gray-600 mt-1">
+                <%= l(harvest.harvested_on) %>
+              </p>
+
+            </div>
+
+            <div class="text-right">
+
+              <p class="text-sm text-gray-600">
+                Produtividade
+              </p>
+
+              <p class="font-semibold">
+                <%= harvest.productivity_per_hectare&.round(2) %>
+                sc/ha
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mt-6">
+
+            <div>
+
+              <p class="text-sm text-gray-600">
+                Sacas na roça
+              </p>
+
+              <p class="text-lg font-semibold">
+                <%= harvest.raw_bags %>
+              </p>
+
+            </div>
+
+            <div>
+
+              <p class="text-sm text-gray-600">
+                Sacas beneficiadas
+              </p>
+
+              <p class="text-lg font-semibold">
+                <%= harvest.processed_bags %>
+              </p>
+
+            </div>
+
+            <div>
+
+              <p class="text-sm text-gray-600">
+                Rendimento
+              </p>
+
+              <p class="text-lg font-semibold">
+                <%= harvest.yield_ratio&.round(2) %>:1
+              </p>
+
+            </div>
+
+            <div>
+
+              <p class="text-sm text-gray-600">
+                Custo da colheita
+              </p>
+
+              <p class="text-lg font-semibold">
+                <%= number_to_currency(
+                      harvest.harvest_total_cost || 0
+                    ) %>
+              </p>
+
+            </div>
+
+          </div>
 
         </div>
 
@@ -38,7 +113,9 @@
 
     <div class="bg-gray-100 rounded-xl p-6 text-center">
 
-      Nenhuma colheita registrada.
+      <p class="text-gray-600">
+        Nenhuma colheita registrada.
+      </p>
 
     </div>
 

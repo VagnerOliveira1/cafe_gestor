@@ -3,8 +3,27 @@ class Harvest < ApplicationRecord
 
   validates :harvested_on, presence: true
   validates :crop_year, presence: true
-  validates :bags, presence: true
 
+  validates :raw_bags,
+            numericality: {
+              greater_than_or_equal_to: 0
+            },
+            allow_nil: true
+
+  validates :processed_bags,
+            numericality: {
+              greater_than_or_equal_to: 0
+            },
+            allow_nil: true
+
+  validates :harvest_price_per_bag,
+            numericality: {
+              greater_than_or_equal_to: 0
+            },
+            allow_nil: true
+
+  before_save :calculate_yield_ratio
+  before_save :calculate_harvest_total_cost
   before_save :calculate_productivity
 
   scope :recent, -> {
@@ -13,10 +32,27 @@ class Harvest < ApplicationRecord
 
   private
 
+  def calculate_yield_ratio
+    return if raw_bags.to_f.zero?
+    return if processed_bags.to_f.zero?
+
+    self.yield_ratio =
+      raw_bags / processed_bags
+  end
+
+  def calculate_harvest_total_cost
+    return if raw_bags.blank?
+    return if harvest_price_per_bag.blank?
+
+    self.harvest_total_cost =
+      raw_bags * harvest_price_per_bag
+  end
+
   def calculate_productivity
     return if plot.area.to_f.zero?
+    return if processed_bags.to_f.zero?
 
     self.productivity_per_hectare =
-      bags / plot.area
+      processed_bags / plot.area
   end
 end

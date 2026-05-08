@@ -6,7 +6,14 @@
 
     <%= f.input :crop_year %>
 
-    <%= f.input :bags %>
+    <%= f.input :raw_bags,
+                label: "Sacas colhidas na roça" %>
+
+    <%= f.input :processed_bags,
+                label: "Sacas beneficiadas/piladas" %>
+
+    <%= f.input :harvest_price_per_bag,
+                label: "Valor pago por saco colhido" %>
 
     <%= f.input :notes %>
 

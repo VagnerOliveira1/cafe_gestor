@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_08_184012) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_08_185634) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -47,6 +47,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_184012) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "raw_bags", precision: 10, scale: 2
+    t.decimal "processed_bags", precision: 10, scale: 2
+    t.decimal "yield_ratio", precision: 10, scale: 2
+    t.decimal "harvest_price_per_bag", precision: 10, scale: 2
+    t.decimal "harvest_total_cost", precision: 10, scale: 2
     t.index ["plot_id"], name: "index_harvests_on_plot_id"
   end
 

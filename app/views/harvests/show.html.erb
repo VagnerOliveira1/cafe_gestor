@@ -8,20 +8,54 @@
     </div>
 
     <div>
-      <strong>Sacas:</strong>
-      <%= @harvest.bags %>
+      <strong>Data:</strong>
+      <%= l(@harvest.harvested_on) %>
+    </div>
+
+    <div>
+      <strong>Sacas na roça:</strong>
+      <%= @harvest.raw_bags %>
+    </div>
+
+    <div>
+      <strong>Sacas beneficiadas:</strong>
+      <%= @harvest.processed_bags %>
+    </div>
+
+    <div>
+      <strong>Rendimento:</strong>
+      <%= @harvest.yield_ratio&.round(2) %>:1
     </div>
 
     <div>
       <strong>Produtividade:</strong>
-      <%= @harvest.productivity_per_hectare %>
+      <%= @harvest.productivity_per_hectare&.round(2) %>
       sc/ha
     </div>
 
     <div>
-      <strong>Data:</strong>
-      <%= l(@harvest.harvested_on) %>
+      <strong>Valor por saco:</strong>
+      <%= number_to_currency(
+            @harvest.harvest_price_per_bag
+          ) %>
     </div>
+
+    <div>
+      <strong>Custo total colheita:</strong>
+      <%= number_to_currency(
+            @harvest.harvest_total_cost
+          ) %>
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+
+    <strong>Observações:</strong>
+
+    <p class="mt-2">
+      <%= @harvest.notes %>
+    </p>
 
   </div>
 

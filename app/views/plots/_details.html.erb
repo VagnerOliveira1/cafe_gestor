@@ -1,0 +1,37 @@
+<div class="bg-white rounded-xl shadow p-6">
+
+  <div class="grid grid-cols-2 gap-6">
+
+    <div>
+      <strong>Tipo:</strong>
+      <%= @plot.coffee_type.humanize %>
+    </div>
+
+    <div>
+      <strong>Variedade:</strong>
+      <%= @plot.variety %>
+    </div>
+
+    <div>
+      <strong>Área:</strong>
+      <%= @plot.area %> ha
+    </div>
+
+    <div>
+      <strong>Quantidade de plantas:</strong>
+      <%= @plot.plant_quantity %>
+    </div>
+
+    <div>
+      <strong>Espaçamento entre ruas:</strong>
+      <%= @plot.spacing_between_rows %>
+    </div>
+
+    <div>
+      <strong>Espaçamento entre plantas:</strong>
+      <%= @plot.spacing_between_plants %>
+    </div>
+
+  </div>
+
+</div>

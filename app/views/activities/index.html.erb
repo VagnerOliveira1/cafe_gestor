@@ -1,0 +1,51 @@
+<div class="flex justify-between items-center mb-6">
+
+  <div>
+    <h1 class="text-3xl font-bold">
+      Atividades
+    </h1>
+
+    <p class="text-gray-600">
+      <%= @plot.name %>
+    </p>
+  </div>
+
+  <%= link_to "Nova Atividade",
+              new_farm_plot_activity_path(@farm, @plot),
+              class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+
+</div>
+
+<div class="space-y-4">
+
+  <% @activities.each do |activity| %>
+
+    <div class="bg-white rounded-xl shadow p-4">
+
+      <div class="flex justify-between">
+
+        <div>
+
+          <h2 class="font-semibold text-lg">
+            <%= link_to activity.activity_type.humanize,
+                        [@farm, @plot, activity] %>
+          </h2>
+
+          <p>
+            <%= l(activity.occurred_at, format: :short) %>
+          </p>
+
+          <p>
+            Custo:
+            <%= number_to_currency(activity.cost || 0) %>
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+</div>

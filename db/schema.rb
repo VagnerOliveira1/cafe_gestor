@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_07_191137) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_08_173226) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "activities", force: :cascade do |t|
+    t.bigint "plot_id", null: false
+    t.string "activity_type"
+    t.datetime "occurred_at"
+    t.text "description"
+    t.decimal "cost"
+    t.decimal "quantity"
+    t.string "unit"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plot_id"], name: "index_activities_on_plot_id"
+  end
 
   create_table "farms", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -51,6 +64,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_07_191137) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "activities", "plots"
   add_foreign_key "farms", "users"
   add_foreign_key "plots", "farms"
 end

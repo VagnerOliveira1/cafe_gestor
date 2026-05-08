@@ -1,0 +1,45 @@
+<div class="mb-6">
+
+  <h1 class="text-3xl font-bold">
+    <%= @activity.activity_type.humanize %>
+  </h1>
+
+</div>
+
+<div class="bg-white rounded-xl shadow p-6">
+
+  <div class="grid grid-cols-2 gap-6">
+
+    <div>
+      <strong>Data:</strong>
+      <%= l(@activity.occurred_at) %>
+    </div>
+
+    <div>
+      <strong>Custo:</strong>
+      <%= number_to_currency(@activity.cost || 0) %>
+    </div>
+
+    <div>
+      <strong>Quantidade:</strong>
+      <%= @activity.quantity %>
+    </div>
+
+    <div>
+      <strong>Unidade:</strong>
+      <%= @activity.unit %>
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+
+    <strong>Descrição:</strong>
+
+    <p class="mt-2">
+      <%= @activity.description %>
+    </p>
+
+  </div>
+
+</div>

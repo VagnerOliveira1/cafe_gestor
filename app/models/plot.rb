@@ -1,5 +1,6 @@
 class Plot < ApplicationRecord
   belongs_to :farm
+  has_many :activities, dependent: :destroy
   
   enum :coffee_type, {
     conilon: "conilon",

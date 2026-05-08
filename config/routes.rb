@@ -5,7 +5,9 @@ Rails.application.routes.draw do
   root "dashboard#index"
 
   resources :farms do
-    resources :plots
+    resources :plots do
+      resources :activities
+    end
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

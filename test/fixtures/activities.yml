@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  plot: one
+  activity_type: MyString
+  occurred_at: 2026-05-08 14:32:26
+  description: MyText
+  cost: 9.99
+  quantity: 9.99
+  unit: MyString
+
+two:
+  plot: two
+  activity_type: MyString
+  occurred_at: 2026-05-08 14:32:26
+  description: MyText
+  cost: 9.99
+  quantity: 9.99
+  unit: MyString

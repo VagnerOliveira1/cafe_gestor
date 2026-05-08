@@ -1,0 +1,25 @@
+<%= simple_form_for [@farm, @plot, @activity] do |f| %>
+
+  <div class="space-y-4">
+
+    <%= f.input :activity_type,
+                collection: Activity.activity_types.keys.map {
+                  |type| [type.humanize, type]
+                } %>
+
+    <%= f.input :occurred_at %>
+
+    <%= f.input :description %>
+
+    <%= f.input :quantity %>
+
+    <%= f.input :unit %>
+
+    <%= f.input :cost %>
+
+    <%= f.button :submit,
+                 class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+
+  </div>
+
+<% end %>

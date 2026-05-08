@@ -22,9 +22,12 @@ class ActivitiesController < ApplicationController
   end
 
   def create
-    @activity = @plot.activities.build(activity_params)
+    @activity = Activities::Creator.new(
+        plot: @plot,
+        params: activity_params
+    ).call
 
-    if @activity.save
+    if @activity.persisted?
       redirect_to [@farm, @plot, @activity],
                   notice: "Atividade registrada com sucesso."
     else

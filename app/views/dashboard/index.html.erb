@@ -2,15 +2,45 @@
   Dashboard Rural
 </h1>
 
-<div class="grid grid-cols-3 gap-6">
+<div class="grid grid-cols-4 gap-6">
 
   <div class="bg-white rounded-xl shadow p-6">
-    <h2 class="text-lg font-semibold">
+    <h2 class="font-semibold">
       Fazendas
     </h2>
 
     <p class="text-3xl mt-4">
-      <%= current_user.farms.count %>
+      <%= @summary[:farms_count] %>
+    </p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="font-semibold">
+      Talhões
+    </h2>
+
+    <p class="text-3xl mt-4">
+      <%= @summary[:plots_count] %>
+    </p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="font-semibold">
+      Hectares
+    </h2>
+
+    <p class="text-3xl mt-4">
+      <%= @summary[:total_hectares] %>
+    </p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="font-semibold">
+      Custos
+    </h2>
+
+    <p class="text-3xl mt-4">
+      <%= number_to_currency(@summary[:total_cost]) %>
     </p>
   </div>
 

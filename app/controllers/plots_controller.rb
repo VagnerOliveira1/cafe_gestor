@@ -12,6 +12,9 @@ class PlotsController < ApplicationController
   end
 
   def show
+    @summary = Plots::SummaryQuery.new(
+      plot: @plot
+    ).call
   end
 
   def new

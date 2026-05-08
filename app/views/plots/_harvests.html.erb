@@ -1,0 +1,47 @@
+<div class="mt-8">
+
+  <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold">
+      Colheitas
+    </h2>
+
+    <%= link_to "Nova Colheita",
+                new_farm_plot_harvest_path(@farm, @plot),
+                class: "bg-yellow-600 text-white px-4 py-2 rounded-lg" %>
+
+  </div>
+
+  <% if @plot.harvests.any? %>
+
+    <div class="space-y-4">
+
+      <% @plot.harvests.recent.each do |harvest| %>
+
+        <div class="bg-white rounded-xl shadow p-4">
+
+          <%= link_to "Safra #{harvest.crop_year}",
+                      [@farm, @plot, harvest],
+                      class: "font-semibold text-lg" %>
+
+          <p>
+            <%= harvest.bags %> sacas
+          </p>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+  <% else %>
+
+    <div class="bg-gray-100 rounded-xl p-6 text-center">
+
+      Nenhuma colheita registrada.
+
+    </div>
+
+  <% end %>
+
+</div>

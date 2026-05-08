@@ -1,0 +1,18 @@
+<%= simple_form_for [@farm, @plot, @harvest] do |f| %>
+
+  <div class="space-y-4">
+
+    <%= f.input :harvested_on %>
+
+    <%= f.input :crop_year %>
+
+    <%= f.input :bags %>
+
+    <%= f.input :notes %>
+
+    <%= f.button :submit,
+                 class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+
+  </div>
+
+<% end %>

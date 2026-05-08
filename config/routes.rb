@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   resources :farms do
     resources :plots do
       resources :activities
+      resources :harvests
     end
   end
 

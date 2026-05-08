@@ -1,0 +1,28 @@
+<div class="bg-white rounded-xl shadow p-6">
+
+  <div class="grid grid-cols-2 gap-6">
+
+    <div>
+      <strong>Safra:</strong>
+      <%= @harvest.crop_year %>
+    </div>
+
+    <div>
+      <strong>Sacas:</strong>
+      <%= @harvest.bags %>
+    </div>
+
+    <div>
+      <strong>Produtividade:</strong>
+      <%= @harvest.productivity_per_hectare %>
+      sc/ha
+    </div>
+
+    <div>
+      <strong>Data:</strong>
+      <%= l(@harvest.harvested_on) %>
+    </div>
+
+  </div>
+
+</div>

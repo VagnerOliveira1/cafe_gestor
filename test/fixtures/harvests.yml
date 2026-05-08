@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  plot: one
+  harvested_on: 2026-05-08
+  crop_year: 1
+  bags: 9.99
+  productivity_per_hectare: 9.99
+  notes: MyText
+
+two:
+  plot: two
+  harvested_on: 2026-05-08
+  crop_year: 1
+  bags: 9.99
+  productivity_per_hectare: 9.99
+  notes: MyText

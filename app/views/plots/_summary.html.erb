@@ -1,0 +1,51 @@
+<div class="grid grid-cols-4 gap-6 mb-8">
+
+  <div class="bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-sm text-gray-600">
+      Atividades
+    </h2>
+
+    <p class="text-3xl font-bold mt-2">
+      <%= @summary[:total_activities] %>
+    </p>
+
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-sm text-gray-600">
+      Atividades no mês
+    </h2>
+
+    <p class="text-3xl font-bold mt-2">
+      <%= @summary[:activities_this_month] %>
+    </p>
+
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-sm text-gray-600">
+      Custo total
+    </h2>
+
+    <p class="text-3xl font-bold mt-2">
+      <%= number_to_currency(@summary[:total_cost]) %>
+    </p>
+
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-sm text-gray-600">
+      Custo/hectare
+    </h2>
+
+    <p class="text-3xl font-bold mt-2">
+      <%= number_to_currency(@summary[:cost_per_hectare]) %>
+    </p>
+
+  </div>
+
+</div>

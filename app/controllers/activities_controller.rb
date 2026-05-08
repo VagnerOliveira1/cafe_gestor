@@ -10,6 +10,12 @@ class ActivitiesController < ApplicationController
 
   def index
     @activities = @plot.activities.recent
+
+    if params[:activity_type].present?
+    @activities = @activities.by_activity_type(
+        params[:activity_type]
+    )
+    end
   end
 
   def show

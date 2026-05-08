@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_08_173226) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_08_184012) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -36,6 +36,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_173226) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_farms_on_user_id"
+  end
+
+  create_table "harvests", force: :cascade do |t|
+    t.bigint "plot_id", null: false
+    t.date "harvested_on"
+    t.integer "crop_year"
+    t.decimal "bags"
+    t.decimal "productivity_per_hectare"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plot_id"], name: "index_harvests_on_plot_id"
   end
 
   create_table "plots", force: :cascade do |t|
@@ -66,5 +78,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_173226) do
 
   add_foreign_key "activities", "plots"
   add_foreign_key "farms", "users"
+  add_foreign_key "harvests", "plots"
   add_foreign_key "plots", "farms"
 end

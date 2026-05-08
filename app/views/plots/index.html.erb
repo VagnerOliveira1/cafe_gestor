@@ -1,0 +1,51 @@
+<div class="flex justify-between items-center mb-6">
+
+  <div>
+    <h1 class="text-3xl font-bold">
+      Talhões
+    </h1>
+
+    <p class="text-gray-600">
+      <%= @farm.name %>
+    </p>
+  </div>
+
+  <%= link_to "Novo Talhão",
+              new_farm_plot_path(@farm),
+              class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+</div>
+
+<div class="space-y-4">
+
+  <% @plots.each do |plot| %>
+
+    <div class="bg-white rounded-xl shadow p-4">
+
+      <div class="flex justify-between">
+
+        <div>
+          <h2 class="text-xl font-semibold">
+            <%= link_to plot.name,
+                        [@farm, plot] %>
+          </h2>
+
+          <p>
+            Tipo:
+            <strong>
+              <%= plot.coffee_type.humanize %>
+            </strong>
+          </p>
+
+          <p>
+            Área:
+            <%= plot.area %> ha
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+</div>

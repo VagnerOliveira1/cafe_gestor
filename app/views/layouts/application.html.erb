@@ -1,28 +1,30 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= content_for(:title) || "Cafe Gestor" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-white shadow mb-8">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between">
 
-    <%= yield :head %>
+      <div>
+        <%= link_to "CafeGestor",
+                    root_path,
+                    class: "font-bold text-xl" %>
+      </div>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+      <div class="flex gap-4">
+        <%= link_to "Fazendas", farms_path %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+        <%= button_to "Sair",
+                      destroy_user_session_path,
+                      method: :delete %>
+      </div>
+    </div>
+  </nav>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
-  </head>
+  <main class="max-w-7xl mx-auto px-4">
+    <% flash.each do |type, message| %>
+      <div class="bg-green-100 border border-green-300 p-4 rounded mb-4">
+        <%= message %>
+      </div>
+    <% end %>
 
-  <body>
     <%= yield %>
-  </body>
-</html>
+  </main>
+</body>

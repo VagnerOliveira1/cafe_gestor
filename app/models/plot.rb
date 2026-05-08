@@ -1,5 +1,10 @@
 class Plot < ApplicationRecord
   belongs_to :farm
+  
+  enum :coffee_type, {
+    conilon: "conilon",
+    arabica: "arabica"
+  }
 
   validates :name, presence: true
   validates :coffee_type, presence: true

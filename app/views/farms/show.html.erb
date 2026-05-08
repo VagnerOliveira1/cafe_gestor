@@ -1,0 +1,31 @@
+<div class="mt-8">
+
+  <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold">
+      Talhões
+    </h2>
+
+    <%= link_to "Novo Talhão",
+                new_farm_plot_path(@farm),
+                class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+
+  </div>
+
+  <div class="space-y-4">
+
+    <% @farm.plots.each do |plot| %>
+
+      <div class="bg-white rounded-xl shadow p-4">
+
+        <%= link_to plot.name,
+                    [@farm, plot],
+                    class: "font-semibold text-lg" %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

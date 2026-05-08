@@ -1,0 +1,28 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold">
+    Fazendas
+  </h1>
+
+  <%= link_to "Nova Fazenda",
+              new_farm_path,
+              class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+</div>
+
+<div class="space-y-4">
+  <% @farms.each do |farm| %>
+    <div class="border rounded-xl p-4">
+      <h2 class="text-xl font-semibold">
+        <%= link_to farm.name, farm %>
+      </h2>
+
+      <p>
+        <%= farm.city %> - <%= farm.state %>
+      </p>
+
+      <p>
+        Área total:
+        <%= farm.total_area %> ha
+      </p>
+    </div>
+  <% end %>
+</div>

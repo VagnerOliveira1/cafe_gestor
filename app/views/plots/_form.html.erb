@@ -1,0 +1,27 @@
+<%= simple_form_for [@farm, @plot] do |f| %>
+
+  <div class="space-y-4">
+
+    <%= f.input :name %>
+
+    <%= f.input :coffee_type,
+                collection: Plot.coffee_types.keys.map {
+                  |type| [type.humanize, type]
+                } %>
+
+    <%= f.input :variety %>
+
+    <%= f.input :area %>
+
+    <%= f.input :spacing_between_rows %>
+
+    <%= f.input :spacing_between_plants %>
+
+    <%= f.input :plant_quantity %>
+
+    <%= f.button :submit,
+                 class: "bg-green-600 text-white px-4 py-2 rounded-lg" %>
+
+  </div>
+
+<% end %>

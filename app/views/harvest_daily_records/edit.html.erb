@@ -1,0 +1,10 @@
+<%# app/views/harvest_daily_records/edit.html.erb %>
+<% content_for :title, "Editar Registro Diário" %>
+<div class="container mx-auto px-4 py-6 max-w-xl">
+  <h1 class="text-2xl font-bold text-gray-800 mb-1">Editar Registro Diário</h1>
+  <p class="text-sm text-gray-500 mb-6">
+    Colheita <%= @harvest.crop_year %> —
+    <%= @harvest.plot.name %> / <%= @harvest.plot.farm.name %>
+  </p>
+  <%= render "form", harvest: @harvest, record: @record, collaborators: @collaborators %>
+</div>

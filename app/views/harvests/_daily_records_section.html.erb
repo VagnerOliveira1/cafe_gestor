@@ -1,0 +1,40 @@
+<%# Adicione este bloco na view app/views/harvests/show.html.erb
+    para mostrar o link para os registros diários e um resumo rápido %>
+
+<%# ── Registros Diários de Colheita ─────────────────────────────── %>
+<div class="mt-8 bg-white rounded-lg shadow p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-semibold text-gray-800">Registros Diários por Colaborador</h2>
+    <%= link_to "Ver todos / Adicionar",
+          farm_plot_harvest_harvest_daily_records_path(@harvest.plot.farm, @harvest.plot, @harvest),
+          class: "text-sm text-indigo-600 hover:underline" %>
+  </div>
+
+  <% if @harvest.harvest_daily_records.any? %>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+      <div class="text-center">
+        <p class="text-2xl font-bold text-green-700"><%= @harvest.total_daily_baskets %></p>
+        <p class="text-xs text-gray-500 mt-1">Balaios coletados</p>
+      </div>
+      <div class="text-center">
+        <p class="text-2xl font-bold text-green-700"><%= @harvest.total_daily_liters %> L</p>
+        <p class="text-xs text-gray-500 mt-1">Litros avulsos</p>
+      </div>
+      <div class="text-center">
+        <p class="text-2xl font-bold text-green-700"><%= @harvest.total_daily_volume_liters %> L</p>
+        <p class="text-xs text-gray-500 mt-1">Volume total</p>
+      </div>
+      <div class="text-center">
+        <p class="text-2xl font-bold text-green-700"><%= @harvest.collaborators.distinct.count %></p>
+        <p class="text-xs text-gray-500 mt-1">Colaboradores</p>
+      </div>
+    </div>
+  <% else %>
+    <p class="text-sm text-gray-500">
+      Nenhum registro diário ainda.
+      <%= link_to "Adicionar o primeiro",
+            new_farm_plot_harvest_harvest_daily_record_path(@harvest.plot.farm, @harvest.plot, @harvest),
+            class: "text-indigo-600 hover:underline" %>
+    </p>
+  <% end %>
+</div>

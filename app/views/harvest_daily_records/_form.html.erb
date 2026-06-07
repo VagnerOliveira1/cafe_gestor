@@ -1,0 +1,88 @@
+<%= form_with model: [ harvest.plot.farm, harvest.plot, harvest, record ] do |f| %>
+  <% if record.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded p-4">
+      <ul class="list-disc pl-5 text-sm text-red-700">
+        <% record.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Colaborador %>
+  <div>
+    <%= f.label :collaborator_id, "Colaborador *",
+          class: "block text-sm font-medium text-gray-700" %>
+    <%= f.select :collaborator_id,
+          options_from_collection_for_select(collaborators, :id, :name, record.collaborator_id),
+          { prompt: "Selecione um colaborador" },
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm
+                  focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+  </div>
+
+  <%# Data trabalhada %>
+  <div>
+    <%= f.label :worked_on, "Data *",
+          class: "block text-sm font-medium text-gray-700" %>
+    <%= f.date_field :worked_on,
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm
+                  focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+    <p class="mt-1 text-xs text-gray-400">Segunda a domingo são aceitos.</p>
+  </div>
+
+  <%# Balaios e litros side-by-side %>
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :baskets, "Balaios",
+            class: "block text-sm font-medium text-gray-700" %>
+      <%= f.number_field :baskets, min: 0, step: 1,
+            class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm
+                    focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+            placeholder: "0" %>
+      <p class="mt-1 text-xs text-gray-400">Cada balaio = 60 litros</p>
+    </div>
+
+    <div>
+      <%= f.label :liters, "Litros (0–59)",
+            class: "block text-sm font-medium text-gray-700" %>
+      <%= f.number_field :liters, min: 0, max: 59, step: 1,
+            class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm
+                    focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+            placeholder: "0" %>
+      <p class="mt-1 text-xs text-gray-400">Litros que não completam um balaio</p>
+    </div>
+  </div>
+
+  <%# Preview do total em tempo real (JS simples) %>
+  <div id="total-preview" class="hidden bg-green-50 border border-green-200 rounded p-3 text-sm text-green-800">
+    Total: <strong id="total-value">0</strong> litros
+  </div>
+
+  <div class="flex justify-end gap-3 pt-2">
+    <%= link_to "Cancelar",
+          farm_plot_harvest_harvest_daily_records_path(harvest.plot.farm, harvest.plot, harvest),
+          class: "btn btn-secondary" %>
+    <%= f.submit "Salvar Registro", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<script>
+  (function() {
+    const basketsInput = document.querySelector('[name*="baskets"]');
+    const litersInput  = document.querySelector('[name*="liters"]');
+    const preview      = document.getElementById('total-preview');
+    const totalValue   = document.getElementById('total-value');
+
+    function updateTotal() {
+      const baskets = parseInt(basketsInput.value) || 0;
+      const liters  = parseInt(litersInput.value)  || 0;
+      const total   = baskets * 60 + liters;
+      totalValue.textContent = total;
+      preview.classList.toggle('hidden', total === 0);
+    }
+
+    basketsInput?.addEventListener('input', updateTotal);
+    litersInput?.addEventListener('input', updateTotal);
+    updateTotal();
+  })();
+</script>

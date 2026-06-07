@@ -1,4 +1,6 @@
 class Harvest < ApplicationRecord
+  has_many :harvest_daily_records, dependent: :destroy
+  has_many :collaborators, through: :harvest_daily_records
   belongs_to :plot
 
   validates :harvested_on, presence: true
@@ -29,7 +31,31 @@ class Harvest < ApplicationRecord
   scope :recent, -> {
     order(harvested_on: :desc)
   }
+  def total_daily_baskets
+    harvest_daily_records.sum(:baskets)
+  end
+  
+  def total_daily_liters
+    harvest_daily_records.sum(:liters)
+  end
 
+  def total_daily_volume_liters
+    (total_daily_baskets * HarvestDailyRecord::LITERS_PER_BASKET) + total_daily_liters
+  end
+  
+  def records_by_collaborator
+    harvest_daily_records
+      .includes(:collaborator)
+      .group_by(&:collaborator)
+      .transform_values do |records|
+        {
+          records: records,
+          total_baskets: records.sum(&:baskets),
+          total_liters: records.sum(&:liters),
+          total_volume: records.sum(&:total_liters)
+        }
+      end
+  end
   private
 
   def calculate_yield_ratio
@@ -55,4 +81,5 @@ class Harvest < ApplicationRecord
     self.productivity_per_hectare =
       processed_bags / plot.area
   end
+  
 end

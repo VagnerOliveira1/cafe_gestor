@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_08_185634) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_05_231538) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,6 +27,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_185634) do
     t.index ["plot_id"], name: "index_activities_on_plot_id"
   end
 
+  create_table "collaborators", force: :cascade do |t|
+    t.string "name"
+    t.string "cpf"
+    t.string "phone"
+    t.boolean "active", default: true
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "name"], name: "index_collaborators_on_user_id_and_name", unique: true
+    t.index ["user_id"], name: "index_collaborators_on_user_id"
+  end
+
   create_table "farms", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "name"
@@ -36,6 +48,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_185634) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_farms_on_user_id"
+  end
+
+  create_table "harvest_daily_records", force: :cascade do |t|
+    t.bigint "harvest_id", null: false
+    t.bigint "collaborator_id", null: false
+    t.date "worked_on"
+    t.integer "baskets"
+    t.integer "liters"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["collaborator_id"], name: "index_harvest_daily_records_on_collaborator_id"
+    t.index ["harvest_id"], name: "index_harvest_daily_records_on_harvest_id"
   end
 
   create_table "harvests", force: :cascade do |t|
@@ -82,7 +106,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_08_185634) do
   end
 
   add_foreign_key "activities", "plots"
+  add_foreign_key "collaborators", "users"
   add_foreign_key "farms", "users"
+  add_foreign_key "harvest_daily_records", "collaborators"
+  add_foreign_key "harvest_daily_records", "harvests"
   add_foreign_key "harvests", "plots"
   add_foreign_key "plots", "farms"
 end

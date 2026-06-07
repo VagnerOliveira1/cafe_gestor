@@ -4,10 +4,15 @@ Rails.application.routes.draw do
 
   root "dashboard#index"
 
+  resources :collaborators, except: [:show]
+
   resources :farms do
     resources :plots do
       resources :activities
-      resources :harvests
+      resources :harvests do
+        resources :harvest_daily_records, only: %i[index new create edit update destroy],
+                                    path: "registros-diarios"
+      end
     end
   end
 
